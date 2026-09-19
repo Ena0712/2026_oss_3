@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재고 대장 · 삭제확인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="my.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="site-header">
+    <nav class="site-nav">
+      <div class="brand">
+        <span class="brand-mark">STOCK</span>
+        <span class="brand-name"><a href="index.html">재고 대장</a></span>
+      </div>
+      <div class="site-nav-links">
+        <a href="index.html">상품목록</a>
+        <a href="add.html">상품등록</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <div class="page-head">
+      <div>
+        <h1>게시물을 삭제하시겠습니까?</h1>
+        <div class="subtitle">품목코드 P-1001 · 무선 마우스</div>
+      </div>
+    </div>
+
+    <div class="card card-pad" style="text-align:center; padding: 48px 24px;">
+      <div style="font-size:40px; margin-bottom:12px;">⚠️</div>
+      <p style="margin:0 0 24px; font-size:15px; color:var(--color-muted);">
+        삭제한 상품 정보는 복구할 수 없습니다.
+      </p>
+      <div class="btn-row" style="justify-content:center;">
+        <a href="index.html" class="btn btn-danger">예, 삭제합니다</a>
+        <a href="view.html" class="btn btn-outline">아니오</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 재고 대장 · 사내 재고관리 시스템
+  </footer>
+
+</div>
+</body>
+</html>

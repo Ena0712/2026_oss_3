@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재고 대장 · 상품목록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="my.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="site-header">
+    <nav class="site-nav">
+      <div class="brand">
+        <span class="brand-mark">STOCK</span>
+        <span class="brand-name"><a href="index.html">재고 대장</a></span>
+      </div>
+      <div class="site-nav-links">
+        <a href="index.html" class="active">상품목록</a>
+        <a href="add.html">상품등록</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+
+    <div class="page-head">
+      <div>
+        <h1>상품목록</h1>
+        <div class="subtitle">등록된 재고 품목을 확인하고 관리합니다.</div>
+      </div>
+      <a href="add.html" class="btn btn-primary">+ 상품 등록</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>품목코드</th>
+            <th>품명</th>
+            <th>카테고리</th>
+            <th class="num">가격</th>
+            <th class="num">수량</th>
+            <th>구매일</th>
+            <th>재고상태</th>
+            <th>상세</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1001</td>
+            <td data-label="품명">무선 마우스</td>
+            <td data-label="카테고리">전자제품</td>
+            <td class="num" data-label="가격">25,000원</td>
+            <td class="num" data-label="수량">120개</td>
+            <td data-label="구매일">2026-01-15</td>
+            <td data-label="재고상태"><span class="badge badge-instock">재고있음</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1002</td>
+            <td data-label="품명">A4 복사용지 (2500매)</td>
+            <td data-label="카테고리">사무용품</td>
+            <td class="num" data-label="가격">32,000원</td>
+            <td class="num" data-label="수량">8개</td>
+            <td data-label="구매일">2026-02-03</td>
+            <td data-label="재고상태"><span class="badge badge-low">재고부족</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1003</td>
+            <td data-label="품명">유기농 원두커피 1kg</td>
+            <td data-label="카테고리">식품</td>
+            <td class="num" data-label="가격">18,500원</td>
+            <td class="num" data-label="수량">45개</td>
+            <td data-label="구매일">2026-03-11</td>
+            <td data-label="재고상태"><span class="badge badge-instock">재고있음</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1004</td>
+            <td data-label="품명">방한 작업 조끼 (L)</td>
+            <td data-label="카테고리">의류</td>
+            <td class="num" data-label="가격">42,000원</td>
+            <td class="num" data-label="수량">0개</td>
+            <td data-label="구매일">2025-11-20</td>
+            <td data-label="재고상태"><span class="badge badge-out">품절</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1005</td>
+            <td data-label="품명">27인치 모니터</td>
+            <td data-label="카테고리">전자제품</td>
+            <td class="num" data-label="가격">189,000원</td>
+            <td class="num" data-label="수량">15개</td>
+            <td data-label="구매일">2026-01-28</td>
+            <td data-label="재고상태"><span class="badge badge-instock">재고있음</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1006</td>
+            <td data-label="품명">종이컵 (100개입)</td>
+            <td data-label="카테고리">생활용품</td>
+            <td class="num" data-label="가격">3,500원</td>
+            <td class="num" data-label="수량">6개</td>
+            <td data-label="구매일">2026-04-02</td>
+            <td data-label="재고상태"><span class="badge badge-low">재고부족</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1007</td>
+            <td data-label="품명">라벨 프린터 테이프</td>
+            <td data-label="카테고리">사무용품</td>
+            <td class="num" data-label="가격">12,000원</td>
+            <td class="num" data-label="수량">30개</td>
+            <td data-label="구매일">2026-02-19</td>
+            <td data-label="재고상태"><span class="badge badge-instock">재고있음</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+          <tr>
+            <td class="col-code" data-label="품목코드">P-1008</td>
+            <td data-label="품명">손 소독제 500ml</td>
+            <td data-label="카테고리">생활용품</td>
+            <td class="num" data-label="가격">7,000원</td>
+            <td class="num" data-label="수량">0개</td>
+            <td data-label="구매일">2025-12-05</td>
+            <td data-label="재고상태"><span class="badge badge-out">품절</span></td>
+            <td data-label="상세"><a href="view.html">상세보기</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    © 2026 재고 대장 · 사내 재고관리 시스템
+  </footer>
+
+</div>
+</body>
+</html>

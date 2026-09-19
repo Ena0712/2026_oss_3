@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재고 대장 · 상품수정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="my.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="site-header">
+    <nav class="site-nav">
+      <div class="brand">
+        <span class="brand-mark">STOCK</span>
+        <span class="brand-name"><a href="index.html">재고 대장</a></span>
+      </div>
+      <div class="site-nav-links">
+        <a href="index.html">상품목록</a>
+        <a href="add.html">상품등록</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+
+    <div class="page-head">
+      <div>
+        <h1>상품수정</h1>
+        <div class="subtitle">품목코드 P-1001 · <span style="color:var(--color-danger)">*</span> 표시는 필수 항목입니다.</div>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <form action="edit-confirm.html" method="get">
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="code">품목코드<span class="req">*</span></label>
+            <input
+              type="text" id="code" name="code" class="form-control"
+              value="P-1001"
+              required minlength="3" maxlength="20"
+              pattern="[A-Za-z0-9-]{3,20}"
+              title="영문, 숫자, 하이픈만 사용해 3~20자로 입력하세요">
+            <div class="form-hint">영문/숫자/하이픈, 3~20자</div>
+          </div>
+
+          <div class="form-field">
+            <label for="name">품명<span class="req">*</span></label>
+            <input
+              type="text" id="name" name="name" class="form-control"
+              value="무선 마우스"
+              required minlength="2" maxlength="30">
+            <div class="form-hint">2~30자로 입력해 주세요</div>
+          </div>
+
+          <div class="form-field">
+            <label for="category">카테고리<span class="req">*</span></label>
+            <select id="category" name="category" class="form-control" required>
+              <option value="전자제품" selected>전자제품</option>
+              <option value="식품">식품</option>
+              <option value="생활용품">생활용품</option>
+              <option value="의류">의류</option>
+              <option value="사무용품">사무용품</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="status">재고상태<span class="req">*</span></label>
+            <select id="status" name="status" class="form-control" required>
+              <option value="재고있음" selected>재고있음</option>
+              <option value="재고부족">재고부족</option>
+              <option value="품절">품절</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="price">가격 (원)<span class="req">*</span></label>
+            <input
+              type="number" id="price" name="price" class="form-control"
+              value="25000"
+              required min="0" max="10000000" step="100">
+            <div class="form-hint">0원 ~ 10,000,000원</div>
+          </div>
+
+          <div class="form-field">
+            <label for="qty">수량<span class="req">*</span></label>
+            <input
+              type="number" id="qty" name="qty" class="form-control"
+              value="120"
+              required min="0" max="99999" step="1">
+            <div class="form-hint">0 ~ 99,999개</div>
+          </div>
+
+          <div class="form-field">
+            <label for="purchaseDate">구매일<span class="req">*</span></label>
+            <input
+              type="date" id="purchaseDate" name="purchaseDate" class="form-control"
+              value="2026-01-15"
+              required max="2026-09-17">
+          </div>
+
+          <div class="form-field span-2">
+            <label for="memo">비고</label>
+            <input
+              type="text" id="memo" name="memo" class="form-control"
+              value="블루투스 5.0, 사무용 표준 지급 품목"
+              maxlength="100">
+          </div>
+
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">수정</button>
+          <a href="view.html" class="btn btn-outline">취소</a>
+          <a href="index.html" class="btn btn-outline">목록으로</a>
+        </div>
+
+      </form>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    © 2026 재고 대장 · 사내 재고관리 시스템
+  </footer>
+
+</div>
+</body>
+</html>

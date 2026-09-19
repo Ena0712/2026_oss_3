@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재고 대장 · 상품상세</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="my.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="site-header">
+    <nav class="site-nav">
+      <div class="brand">
+        <span class="brand-mark">STOCK</span>
+        <span class="brand-name"><a href="index.html">재고 대장</a></span>
+      </div>
+      <div class="site-nav-links">
+        <a href="index.html">상품목록</a>
+        <a href="add.html">상품등록</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+
+    <div class="page-head">
+      <div>
+        <h1>무선 마우스</h1>
+        <div class="subtitle">품목코드 P-1001</div>
+      </div>
+      <span class="badge badge-instock">재고있음</span>
+    </div>
+
+    <div class="card card-pad">
+      <div class="detail-grid">
+        <div class="detail-item code">
+          <div class="detail-label">품목코드</div>
+          <div class="detail-value">P-1001</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">품명</div>
+          <div class="detail-value">무선 마우스</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">카테고리</div>
+          <div class="detail-value">전자제품</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">재고상태</div>
+          <div class="detail-value">재고있음</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">가격</div>
+          <div class="detail-value">25,000원</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">수량</div>
+          <div class="detail-value">120개</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">구매일</div>
+          <div class="detail-value">2026-01-15</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">비고</div>
+          <div class="detail-value">블루투스 5.0, 사무용 표준 지급 품목</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a href="edit.html" class="btn btn-primary">Edit</a>
+        <a href="delete-confirm.html" class="btn btn-danger">Delete</a>
+        <a href="index.html" class="btn btn-outline">목록으로</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    © 2026 재고 대장 · 사내 재고관리 시스템
+  </footer>
+
+</div>
+</body>
+</html>
