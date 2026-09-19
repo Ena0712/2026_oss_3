@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>재고 대장 · 상품등록</title>
+<title>In stock now · 상품등록</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="my.css">
@@ -15,11 +15,11 @@
     <nav class="site-nav">
       <div class="brand">
         <span class="brand-mark">STOCK</span>
-        <span class="brand-name"><a href="index.html">재고 대장</a></span>
+        <span class="brand-name"><a href="index.html">In stock now</a></span>
       </div>
       <div class="site-nav-links">
-        <a href="index.html">상품목록</a>
-        <a href="add.html" class="active">상품등록</a>
+        <a href="index.html">Stock List</a>
+        <a href="add.html" class="active">Add Stock</a>
       </div>
     </nav>
   </header>
@@ -28,101 +28,76 @@
 
     <div class="page-head">
       <div>
-        <h1>상품등록</h1>
+        <h1>Add Stock</h1>
         <div class="subtitle">새로운 재고 품목의 정보를 입력합니다. <span style="color:var(--color-danger)">*</span> 표시는 필수 항목입니다.</div>
       </div>
     </div>
 
-    <div class="alert-note">
-      이 페이지는 JavaScript 없이 HTML5 자체 검증(required / minlength·maxlength / min·max / pattern)만으로 동작합니다.
-      값을 비우거나 범위를 벗어나면 브라우저가 자동으로 제출을 막고 안내 메시지를 보여줍니다.
-    </div>
-
     <div class="card card-pad">
-      <form action="add-success.html" method="get">
+      <form id="add-form" novalidate>
 
         <div class="form-grid">
 
-          <div class="form-field">
+          <div class="form-field" data-field="code">
             <label for="code">품목코드<span class="req">*</span></label>
-            <input
-              type="text" id="code" name="code" class="form-control"
-              placeholder="예: P-1009"
-              required minlength="3" maxlength="20"
-              pattern="[A-Za-z0-9-]{3,20}"
-              title="영문, 숫자, 하이픈만 사용해 3~20자로 입력하세요">
+            <input type="text" id="code" class="form-control" placeholder="예: P-1009" maxlength="20">
             <div class="form-hint">영문/숫자/하이픈, 3~20자</div>
+            <div class="form-error"></div>
           </div>
 
-          <div class="form-field">
+          <div class="form-field" data-field="name">
             <label for="name">품명<span class="req">*</span></label>
-            <input
-              type="text" id="name" name="name" class="form-control"
-              placeholder="예: 무선 키보드"
-              required minlength="2" maxlength="30">
+            <input type="text" id="name" class="form-control" placeholder="예: 무선 키보드" maxlength="30">
             <div class="form-hint">2~30자로 입력해 주세요</div>
+            <div class="form-error"></div>
           </div>
 
-          <div class="form-field">
+          <div class="form-field" data-field="category">
             <label for="category">카테고리<span class="req">*</span></label>
-            <select id="category" name="category" class="form-control" required>
-              <option value="" selected disabled>선택하세요</option>
-              <option value="전자제품">전자제품</option>
-              <option value="식품">식품</option>
-              <option value="생활용품">생활용품</option>
-              <option value="의류">의류</option>
-              <option value="사무용품">사무용품</option>
-              <option value="기타">기타</option>
+            <select id="category" class="form-control">
+              <option value="">선택하세요</option>
             </select>
+            <div class="form-error"></div>
           </div>
 
-          <div class="form-field">
+          <div class="form-field" data-field="status">
             <label for="status">재고상태<span class="req">*</span></label>
-            <select id="status" name="status" class="form-control" required>
-              <option value="" selected disabled>선택하세요</option>
-              <option value="재고있음">재고있음</option>
-              <option value="재고부족">재고부족</option>
-              <option value="품절">품절</option>
+            <select id="status" class="form-control">
+              <option value="">선택하세요</option>
             </select>
+            <div class="form-error"></div>
           </div>
 
-          <div class="form-field">
+          <div class="form-field" data-field="price">
             <label for="price">가격 (원)<span class="req">*</span></label>
-            <input
-              type="number" id="price" name="price" class="form-control"
-              placeholder="예: 25000"
-              required min="0" max="10000000" step="100">
+            <input type="number" id="price" class="form-control" placeholder="예: 25000" min="0" max="10000000" step="100">
             <div class="form-hint">0원 ~ 10,000,000원</div>
+            <div class="form-error"></div>
           </div>
 
-          <div class="form-field">
+          <div class="form-field" data-field="qty">
             <label for="qty">수량<span class="req">*</span></label>
-            <input
-              type="number" id="qty" name="qty" class="form-control"
-              placeholder="예: 50"
-              required min="0" max="99999" step="1">
+            <input type="number" id="qty" class="form-control" placeholder="예: 50" min="0" max="99999" step="1">
             <div class="form-hint">0 ~ 99,999개</div>
+            <div class="form-error"></div>
           </div>
 
-          <div class="form-field">
+          <div class="form-field" data-field="purchaseDate">
             <label for="purchaseDate">구매일<span class="req">*</span></label>
-            <input
-              type="date" id="purchaseDate" name="purchaseDate" class="form-control"
-              required max="2026-09-17">
+            <input type="date" id="purchaseDate" class="form-control">
+            <div class="form-error"></div>
           </div>
 
-          <div class="form-field span-2">
+          <div class="form-field span-2" data-field="memo">
             <label for="memo">비고</label>
-            <input
-              type="text" id="memo" name="memo" class="form-control"
-              placeholder="특이사항이 있다면 입력하세요 (선택)"
-              maxlength="100">
+            <input type="text" id="memo" class="form-control" placeholder="특이사항이 있다면 입력하세요 (선택)" maxlength="100">
+            <div class="form-error"></div>
           </div>
 
         </div>
 
         <div class="btn-row">
-          <button type="submit" class="btn btn-primary">등록</button>
+          <button type="button" class="btn btn-primary" id="submit-btn">등록</button>
           <a href="index.html" class="btn btn-outline">목록으로</a>
         </div>
 
@@ -132,9 +107,143 @@
   </main>
 
   <footer class="site-footer">
-    © 2026 재고 대장 · 사내 재고관리 시스템
+    © 2026 In stock now · 사내 재고관리 시스템
   </footer>
 
 </div>
+
+<script src="common.js"></script>
+<script>
+  // select 옵션 채우기
+  const categorySelect = document.getElementById("category");
+  CATEGORIES.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c; opt.textContent = c;
+    categorySelect.appendChild(opt);
+  });
+
+  const statusSelect = document.getElementById("status");
+  STATUSES.forEach((s) => {
+    const opt = document.createElement("option");
+    opt.value = s; opt.textContent = s;
+    statusSelect.appendChild(opt);
+  });
+
+  function setError(fieldName, message) {
+    const wrap = document.querySelector(`.form-field[data-field="${fieldName}"]`);
+    const errEl = wrap.querySelector(".form-error");
+    if (message) {
+      wrap.classList.add("invalid");
+      errEl.textContent = message;
+    } else {
+      wrap.classList.remove("invalid");
+      errEl.textContent = "";
+    }
+  }
+
+  function validateForm() {
+    let firstInvalid = null;
+    const mark = (name, msg) => {
+      setError(name, msg);
+      if (msg && !firstInvalid) firstInvalid = name;
+    };
+
+    const code = document.getElementById("code").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const category = document.getElementById("category").value;
+    const status = document.getElementById("status").value;
+    const priceRaw = document.getElementById("price").value;
+    const qtyRaw = document.getElementById("qty").value;
+    const purchaseDate = document.getElementById("purchaseDate").value;
+
+    // 1) 필수값 입력 여부 + 형식 (품목코드)
+    if (!code) {
+      mark("code", "품목코드를 입력해 주세요.");
+    } else if (!/^[A-Za-z0-9-]{3,20}$/.test(code)) {
+      mark("code", "영문/숫자/하이픈만 사용해 3~20자로 입력해 주세요.");
+    } else {
+      mark("code", "");
+    }
+
+    // 2) 문자열 길이 검증 (품명)
+    if (!name) {
+      mark("name", "품명을 입력해 주세요.");
+    } else if (name.length < 2 || name.length > 30) {
+      mark("name", "품명은 2~30자로 입력해 주세요.");
+    } else {
+      mark("name", "");
+    }
+
+    // 3) select 선택 여부 (카테고리)
+    if (!category) {
+      mark("category", "카테고리를 선택해 주세요.");
+    } else {
+      mark("category", "");
+    }
+
+    // 4) select 선택 여부 (재고상태)
+    if (!status) {
+      mark("status", "재고상태를 선택해 주세요.");
+    } else {
+      mark("status", "");
+    }
+
+    // 5) 숫자 범위 검증 (가격)
+    if (priceRaw === "") {
+      mark("price", "가격을 입력해 주세요.");
+    } else if (isNaN(priceRaw) || Number(priceRaw) < 0 || Number(priceRaw) > 10000000) {
+      mark("price", "가격은 0원 ~ 10,000,000원 사이여야 합니다.");
+    } else {
+      mark("price", "");
+    }
+
+    // 6) 숫자 범위 검증 (수량)
+    if (qtyRaw === "") {
+      mark("qty", "수량을 입력해 주세요.");
+    } else if (isNaN(qtyRaw) || Number(qtyRaw) < 0 || Number(qtyRaw) > 99999) {
+      mark("qty", "수량은 0 ~ 99,999 사이여야 합니다.");
+    } else {
+      mark("qty", "");
+    }
+
+    // 7) 날짜 입력 여부 (미래 날짜 방지)
+    if (!purchaseDate) {
+      mark("purchaseDate", "구매일을 입력해 주세요.");
+    } else {
+      const today = new Date().toISOString().slice(0, 10);
+      if (purchaseDate > today) {
+        mark("purchaseDate", "구매일은 오늘 이후 날짜일 수 없습니다.");
+      } else {
+        mark("purchaseDate", "");
+      }
+    }
+
+    return !firstInvalid;
+  }
+
+  document.getElementById("submit-btn").addEventListener("click", () => {
+    if (!validateForm()) {
+      return;
+    }
+
+    const ok = confirm("게시물이 추가됩니다. 등록하시겠습니까?");
+    if (!ok) return;
+
+    const item = {
+      code: document.getElementById("code").value.trim(),
+      name: document.getElementById("name").value.trim(),
+      category: document.getElementById("category").value,
+      status: document.getElementById("status").value,
+      price: Number(document.getElementById("price").value),
+      qty: Number(document.getElementById("qty").value),
+      purchaseDate: document.getElementById("purchaseDate").value,
+      memo: document.getElementById("memo").value.trim()
+    };
+
+    addItem(item);
+    alert("상품이 등록되었습니다.");
+    window.location.href = "index.html";
+  });
+</script>
 </body>
 </html>
